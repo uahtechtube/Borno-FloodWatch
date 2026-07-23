@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C ~/.claude/skills/gstack fetch --depth 1 origin main)",
+      "Bash(git -C ~/.claude/skills/gstack checkout FETCH_HEAD)"
+    ]
+  }
+}

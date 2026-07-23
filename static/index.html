@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics Dashboard | Regional Flood Forecasting Borno State</title>
+    <meta name="description" content="Early Warning & Predictive Analytics Flood Forecasting Dashboard for Borno State, Nigeria using Machine Learning and Historical Meteorological Data.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Leaflet GIS Map -->
+    <link rel="stylesheet" href="css/leaflet.css" />
+    <script src="js/leaflet.js"></script>
+    <!-- Chart.js Engine -->
+    <script src="js/chart.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- STANDALONE FULL-PAGE LANDING VIEW (Outside Dashboard Shell) -->
+    <div id="app-view-landing" class="landing-standalone-view">
+        <!-- Standalone Landing Top Header -->
+        <header class="landing-nav-header">
+            <div class="landing-brand">
+                <div class="brand-icon"><i class="fa-solid fa-cloud-showers-water"></i></div>
+                <div class="brand-text">
+                    <h2>Borno FloodWatch</h2>
+                    <span>Predictive Early Warning Platform</span>
+                </div>
+            </div>
+            <nav class="landing-nav-links">
+                <a href="#hero-section" class="landing-link">Overview</a>
+                <a href="#features-section" class="landing-link">Capabilities</a>
+                <a href="#stats-section" class="landing-link">Climatology Data</a>
+                <a href="#demo-section" class="landing-link">Agency Demo</a>
+            </nav>
+            <div class="landing-header-actions">
+                <div id="user-profile-badge-landing" class="user-auth-badge">
+                    <button type="button" class="btn btn-primary btn-open-auth-modal-trigger" id="btn-landing-login-top">
+                        <i class="fa-solid fa-right-to-bracket"></i> Agency Sign In
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="landing-main-container">
+            <!-- Hero Section -->
+            <section class="landing-hero-card" id="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Borno State Early Warning Intelligence</span>
+                    </div>
+                    <h1 class="hero-title">Predictive Regional Flood Forecasting Platform</h1>
+                    <p class="hero-subtitle">
+                        Empowering SEMA, NEMA, and emergency response teams across Borno State with 13+ years of meteorological telemetry, satellite ERA5 reanalysis data, and Machine Learning predictive flood hazard classification.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-primary btn-lg btn-open-auth-modal-trigger" id="btn-landing-login-hero">
+                            <i class="fa-solid fa-user-lock"></i> Agency Sign In / Access Portal
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="metric-info">
+                            <span class="label">ML Classification Engine</span>
+                            <strong class="value">Gradient Boosting v1.0</strong>
+                            <small class="sub">98.06% Evaluation Accuracy</small>
+                        </div>
+                    </div>
+                    <div class="hero-metric-card accent">
+                        <div class="metric-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
+                        <div class="metric-info">
+                            <span class="label">Latest Observation Telemetry</span>
+                            <strong class="value">July 20, 2026</strong>
+                            <small class="sub">4,949 Daily Records Analyzed</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Capabilities Grid -->
+            <section class="landing-section" id="features-section">
+                <div class="section-header text-center">
+                    <h2>Core Early Warning Capabilities</h2>
+                    <p class="subtitle">Designed for SEMA/NEMA Disaster Agents, Community Leaders, and Hydrologists</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card" data-target="page-overview">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Real-Time Risk Classification</h3>
+                        <p>Traffic-light early warning indicators (Low, Moderate, High) derived from 7-day cumulative rainfall thresholds and soil saturation lag.</p>
+                        <span class="feature-link">Open Overview Dashboard <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" data-target="page-forecast">
+                        <div class="feature-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                        <h3>7-Day Regional Forecast</h3>
+                        <p>Projected hydrological hazard probabilities across upcoming days to enable pre-emptive emergency evacuations.</p>
+                        <span class="feature-link">View 7-Day Forecast <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" data-target="page-map">
+                        <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>GIS Spatial Risk Map</h3>
+                        <p>Interactive OpenStreetMap geospatial viewer mapping localized vulnerability across Maiduguri, Jere, Bama, Monguno, and 10 LGAs.</p>
+                        <span class="feature-link">Open GIS Risk Map <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    <div class="feature-card" data-target="page-simulator">
+                        <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <h3>What-If Scenario Simulator</h3>
+                        <p>Interactive hydrological modeling tool allowing analysts to simulate custom precipitation events and test emergency thresholds.</p>
+                        <span class="feature-link">Run Simulator <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quantitative Impact Metrics Bar -->
+            <section class="landing-stats-bar" id="stats-section">
+                <div class="stat-item">
+                    <strong class="stat-num">4,949+</strong>
+                    <span class="stat-label">Daily Weather Telemetry Logs</span>
+                </div>
+                <div class="stat-item">
+                    <strong class="stat-num">10</strong>
+                    <span class="stat-label">Borno State LGAs Covered</span>
+                </div>
+                <div class="stat-item">
+                    <strong class="stat-num">98.1%</strong>
+                    <span class="stat-label">ML Model Classification Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <strong class="stat-num">13 Years</strong>
+                    <span class="stat-label">NiMet & ERA5 Climatological Baseline</span>
+                </div>
+            </section>
+
+            <!-- Quick Demo Evaluation Row -->
+            <section class="landing-demo-box" id="demo-section">
+                <div class="demo-box-content">
+                    <h3><i class="fa-solid fa-key"></i> Quick Evaluation - 1-Click Demo Sign In</h3>
+                    <p>Select a pre-seeded persona account below to test agency roles immediately:</p>
+                    <div class="demo-buttons-row">
+                        <button type="button" class="btn btn-outline demo-login-btn" data-email="agent@sema.borno.gov.ng">
+                            <i class="fa-solid fa-user-shield"></i> SEMA Disaster Agent
+                        </button>
+                        <button type="button" class="btn btn-outline demo-login-btn" data-email="analyst@nimet.gov.ng">
+                            <i class="fa-solid fa-chart-user"></i> Hydrologist / Analyst
+                        </button>
+                        <button type="button" class="btn btn-outline demo-login-btn" data-email="leader@borno.gov.ng">
+                            <i class="fa-solid fa-users"></i> Community Leader
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="landing-footer">
+            <p>Borno State Regional Flood Forecasting System &bull; Powered by NiMet Telemetry & Machine Learning v1.0</p>
+        </footer>
+    </div>
+
+    <!-- DASHBOARD WORKSPACE VIEW CONTAINER (With Sidebar & Workspaces) -->
+    <div id="app-view-dashboard" class="app-layout" style="display: none;">
+        <div id="sidebar-overlay" class="sidebar-backdrop"></div>
+        <!-- Sidebar Navigation Component (Dashboard ONLY) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-cloud-showers-water"></i></div>
+                <div class="brand-text">
+                    <h2>Borno FloodWatch</h2>
+                    <span>Predictive Early Warning</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Sidebar Nav Menu (Landing Page item removed!) -->
+            <nav class="nav-menu" id="main-nav-menu">
+                <a href="#" class="nav-item active" data-page="page-overview">
+                    <i class="fa-solid fa-house"></i> Overview Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="page-map">
+                    <i class="fa-solid fa-map-location-dot"></i> GIS Regional Risk Map
+                </a>
+                <a href="#" class="nav-item" data-page="page-simulator">
+                    <i class="fa-solid fa-sliders"></i> Scenario Simulator
+                </a>
+                <a href="#" class="nav-item" data-page="page-forecast">
+                    <i class="fa-solid fa-calendar-week"></i> 7-Day Forecast
+                </a>
+                <a href="#" class="nav-item" data-page="page-trends">
+                    <i class="fa-solid fa-chart-line"></i> Rainfall Trends
+                </a>
+                <a href="#" class="nav-item" data-page="page-past">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Past Telemetry Log
+                </a>
+                <a href="#" class="nav-item" data-page="page-analytics">
+                    <i class="fa-solid fa-chart-pie"></i> Analytics & Insights
+                </a>
+                <a href="#" class="nav-item" data-page="page-history">
+                    <i class="fa-solid fa-table-list"></i> Incident Log
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="agency-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>SEMA / NEMA</strong>
+                        <small>Borno State Command</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace View Container -->
+        <main class="main-content">
+            <!-- Top App Bar -->
+            <header class="top-bar">
+                <button type="button" id="btn-mobile-sidebar-toggle" class="btn-mobile-menu" title="Toggle Navigation Drawer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h1 id="active-page-header-title">Overview Dashboard</h1>
+                    <p class="subtitle">Case Study: Borno State, Nigeria &bull; Machine Learning Engine v1.0</p>
+                </div>
+                <div class="top-bar-actions">
+                    <!-- User Profile & Auth Controls -->
+                    <div id="user-profile-badge" class="user-auth-badge">
+                        <button type="button" class="btn btn-primary" id="btn-open-auth-modal">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In / Register
+                        </button>
+                    </div>
+
+                    <!-- Role-Based Persona Selector -->
+                    <div class="persona-selector">
+                        <label><i class="fa-solid fa-user-gear"></i> View Mode:</label>
+                        <select id="persona-role-select" class="select-input">
+                            <option value="agent" selected>Disaster Agent (SEMA/NEMA)</option>
+                            <option value="leader">Community Leader</option>
+                            <option value="analyst">Hydrologist / Analyst</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn btn-outline" id="btn-help-modal" title="Help & System Documentation">
+                        <i class="fa-solid fa-circle-question"></i> Help
+                    </button>
+                    <div class="live-indicator">
+                        <span class="pulse-dot"></span>
+                        <span id="current-date-display">Live Monitoring</span>
+                    </div>
+                </div>
+            </header>
+<!-- PAGE 1: OVERVIEW DASHBOARD -->
+            <div class="dashboard-page active" id="page-overview">
+                <!-- Overview Risk Banner & Weather Cards -->
+                <div class="overview-grid">
+                    <div class="card risk-card" id="risk-banner">
+                        <div class="card-header">
+                            <span class="card-tag"><i class="fa-solid fa-triangle-exclamation"></i> Current Regional Status</span>
+                            <span class="timestamp" id="last-updated-time">Updated: Just Now</span>
+                        </div>
+                        <div class="risk-content">
+                            <div class="risk-gauge-container">
+                                <div class="risk-badge" id="risk-level-badge">Loading...</div>
+                                <div class="risk-probability">
+                                    <span class="prob-number" id="risk-probability-val">--%</span>
+                                    <span class="prob-label">Flood Probability</span>
+                                </div>
+                            </div>
+                            <div class="risk-details">
+                                <h3 id="risk-headline">Analyzing Regional Conditions...</h3>
+                                <p id="risk-advice">Gathering telemetry from NiMet stations and gradient boosting ML model.</p>
+                                <div class="model-meta">
+                                    <span><i class="fa-solid fa-bullseye"></i> Model Accuracy: <strong id="model-acc-val">100.0%</strong></span>
+                                    <span><i class="fa-solid fa-chart-pie"></i> AUC-ROC: <strong id="model-auc-val">1.00</strong></span>
+                                    <span><i class="fa-solid fa-rotate"></i> Recall: <strong id="model-recall-val">100.0%</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon rainfall-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">24h Rainfall</span>
+                                <span class="metric-value" id="val-rainfall">0.0 <small>mm</small></span>
+                                <span class="metric-sub" id="sub-rainfall">Historical Avg: -- mm</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon cum-rain-icon"><i class="fa-solid fa-water"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">7-Day Cumulative</span>
+                                <span class="metric-value" id="val-cum-rain">0.0 <small>mm</small></span>
+                                <span class="metric-sub">Key ML Model Input</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon temp-icon"><i class="fa-solid fa-temperature-high"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Temperature</span>
+                                <span class="metric-value" id="val-temp">-- / -- <small>°C</small></span>
+                                <span class="metric-sub" id="val-season">Dry Season</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-icon humidity-icon"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="metric-data">
+                                <span class="metric-title">Relative Humidity</span>
+                                <span class="metric-value" id="val-humidity">-- <small>%</small></span>
+                                <span class="metric-sub" id="val-wind">Wind: -- km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Quick Glance Charts -->
+                <div class="charts-container-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-bar"></i> 7-Day Forecast Glance</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="overviewForecastChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> 30-Day Rainfall Trend Glance</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="overviewTrendsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: GIS REGIONAL RISK MAP -->
+            <div class="dashboard-page" id="page-map">
+                <section class="card map-card full-page-chart">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-map-location-dot"></i> Interactive GIS Borno LGA Risk Map</h3>
+                            <p class="card-subtext">Spatial vulnerability distribution across Borno State Local Government Areas</p>
+                        </div>
+                        <div class="legend-pills">
+                            <span class="pill pill-low"><i class="fa-solid fa-circle"></i> Low Risk LGA</span>
+                            <span class="pill pill-mod"><i class="fa-solid fa-circle"></i> Moderate Risk LGA</span>
+                            <span class="pill pill-high"><i class="fa-solid fa-circle"></i> High Risk LGA</span>
+                        </div>
+                    </div>
+                    <div class="map-container-wrapper">
+                        <div id="borno-lga-map" style="height: 480px; width: 100%; border-radius: 12px; z-index: 10;"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE: WHAT-IF SCENARIO SIMULATOR -->
+            <div class="dashboard-page" id="page-simulator">
+                <div class="simulator-layout">
+                    <!-- Simulator Controls Form -->
+                    <div class="card simulator-form-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i class="fa-solid fa-sliders"></i> Interactive What-If Scenario Controls</h3>
+                                <p class="card-subtext">Adjust precipitation & weather parameters to simulate ML model flood risk in real-time</p>
+                            </div>
+                        </div>
+
+                        <div class="simulator-controls">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label>24h Daily Rainfall (mm)</label>
+                                    <span class="slider-val" id="sim-val-rain">25.0 mm</span>
+                                </div>
+                                <input type="range" id="sim-range-rain" min="0" max="150" step="0.5" value="25.0" class="slider-input">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label>7-Day Cumulative Rainfall (mm)</label>
+                                    <span class="slider-val" id="sim-val-cum7">85.0 mm</span>
+                                </div>
+                                <input type="range" id="sim-range-cum7" min="0" max="250" step="1.0" value="85.0" class="slider-input">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label>14-Day Lagged Rainfall (mm)</label>
+                                    <span class="slider-val" id="sim-val-lag14">40.0 mm</span>
+                                </div>
+                                <input type="range" id="sim-range-lag14" min="0" max="200" step="1.0" value="40.0" class="slider-input">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label>Relative Humidity (%)</label>
+                                    <span class="slider-val" id="sim-val-hum">80 %</span>
+                                </div>
+                                <input type="range" id="sim-range-hum" min="10" max="100" step="1" value="80" class="slider-input">
+                            </div>
+
+                            <div class="control-group mt-3">
+                                <label>Monsoon Season:</label>
+                                <select id="sim-season-select" class="select-input">
+                                    <option value="1" selected>Wet Season (June - September)</option>
+                                    <option value="0">Dry Season (October - May)</option>
+                                </select>
+                            </div>
+
+                            <button type="button" class="btn btn-primary w-full mt-4" id="btn-run-simulation">
+                                <i class="fa-solid fa-play"></i> Run Risk Simulation
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Result Gauge -->
+                    <div class="card simulator-result-card" id="sim-result-card">
+                        <div class="card-header">
+                            <span class="card-tag"><i class="fa-solid fa-microchip"></i> Simulation Output</span>
+                            <span class="timestamp" id="sim-status-label">Live Calculation</span>
+                        </div>
+                        <div class="sim-result-body">
+                            <div class="sim-gauge">
+                                <span class="risk-badge badge-moderate" id="sim-badge">Moderate Risk</span>
+                                <span class="sim-prob-num" id="sim-prob-display">48.5%</span>
+                                <span class="sim-prob-label">Simulated Flood Probability</span>
+                            </div>
+                            <div class="sim-recommendation-box" id="sim-rec-box">
+                                <h4 id="sim-rec-title">ELEVATED RISK STATUS</h4>
+                                <p id="sim-rec-text">SEMA quick-response team should monitor river channels in central LGAs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: 7-DAY FORECAST -->
+            <div class="dashboard-page" id="page-forecast">
+                <section class="card chart-card full-page-chart">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-chart-bar"></i> 7-Day Regional Flood Probability Forecast</h3>
+                            <p class="card-subtext">Traffic-light risk levels: Green (&lt;30%), Amber (30%-60%), Red (&gt;60%)</p>
+                        </div>
+                        <div class="legend-pills">
+                            <span class="pill pill-low"><i class="fa-solid fa-circle"></i> Low (&lt;30%)</span>
+                            <span class="pill pill-mod"><i class="fa-solid fa-circle"></i> Moderate (30-60%)</span>
+                            <span class="pill pill-high"><i class="fa-solid fa-circle"></i> High (&gt;60%)</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE 3: RAINFALL TRENDS -->
+            <div class="dashboard-page" id="page-trends">
+                <section class="card chart-card full-page-chart">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-chart-line"></i> Historical Rainfall & Cumulative Trends</h3>
+                            <p class="card-subtext">Compare daily precipitation with 7-day cumulative rainfall and monsoon baseline</p>
+                        </div>
+                        <div class="timeframe-selector">
+                            <label class="selector-label">Time Window:</label>
+                            <div class="btn-group">
+                                <button class="btn-toggle active" data-range="30d">30 Days</button>
+                                <button class="btn-toggle" data-range="90d">90 Days</button>
+                                <button class="btn-toggle" data-range="365d">365 Days</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE 4: PAST TELEMETRY LOG -->
+            <div class="dashboard-page" id="page-past">
+                <section class="card table-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Past Daily Weather Telemetry Log</h3>
+                            <p class="card-subtext">Filter and sort past observations and model predictions by date (2013-2026)</p>
+                        </div>
+                        <div class="filter-controls">
+                            <div class="control-group">
+                                <label><i class="fa-solid fa-arrow-down-short-wide"></i> Sort Date:</label>
+                                <select id="past-weather-sort-select" class="select-input">
+                                    <option value="desc" selected>Newest First (Descending)</option>
+                                    <option value="asc">Oldest First (Ascending)</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label><i class="fa-solid fa-calendar"></i> Year:</label>
+                                <select id="past-weather-year-select" class="select-input">
+                                    <option value="">All Years (2013-2026)</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                    <option value="2013">2013</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label><i class="fa-solid fa-calendar-day"></i> Month:</label>
+                                <select id="past-weather-month-select" class="select-input">
+                                    <option value="">All Months</option>
+                                    <option value="01">January</option>
+                                    <option value="02">February</option>
+                                    <option value="03">March</option>
+                                    <option value="04">April</option>
+                                    <option value="05">May</option>
+                                    <option value="06">June</option>
+                                    <option value="07">July</option>
+                                    <option value="08">August</option>
+                                    <option value="09">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12">December</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="past-weather-table">
+                            <thead>
+                                <tr>
+                                    <th class="clickable-header" id="th-sort-past-date">
+                                        Date <i class="fa-solid fa-sort" id="icon-sort-past-date"></i>
+                                    </th>
+                                    <th>24h Rainfall</th>
+                                    <th>7-Day Cumulative</th>
+                                    <th>Max / Min Temp</th>
+                                    <th>Humidity</th>
+                                    <th>Season</th>
+                                    <th>Calculated Risk Level</th>
+                                    <th>Flood Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody id="past-weather-table-body">
+                                <tr>
+                                    <td colspan="8" class="text-center py-4">Loading past telemetry logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-pagination">
+                        <span class="pagination-info" id="past-weather-pagination-info">Showing page 1 of --</span>
+                        <div class="pagination-buttons">
+                            <button class="btn btn-outline btn-sm" id="btn-past-prev"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                            <button class="btn btn-outline btn-sm" id="btn-past-next">Next <i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE 5: ANALYTICS & INSIGHTS -->
+            <div class="dashboard-page" id="page-analytics">
+                <div class="charts-container-grid">
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i class="fa-solid fa-chart-column"></i> LGA Historical Flood Incident Breakdown</h3>
+                                <p class="card-subtext">Total recorded flood incidents across Borno State Local Government Areas</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="lgaImpactChart"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="card chart-card">
+                        <div class="card-header">
+                            <div>
+                                <h3><i class="fa-solid fa-cloud-sun-rain"></i> Monthly Climatological Profile</h3>
+                                <p class="card-subtext">11-Year monthly average rainfall (mm) vs relative humidity (%)</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="monthlyProfileChart"></canvas>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- PAGE 6: HISTORICAL INCIDENT LOG -->
+            <div class="dashboard-page" id="page-history">
+                <section class="card table-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fa-solid fa-table"></i> Historical LGA Flood Incident Log</h3>
+                            <p class="card-subtext">Documented flood events across Borno State Local Government Areas</p>
+                        </div>
+                        <div class="incident-controls">
+                            <div class="control-group">
+                                <label><i class="fa-solid fa-arrow-down-short-wide"></i> Sort Date:</label>
+                                <select id="incident-sort-select" class="select-input">
+                                    <option value="desc" selected>Newest First</option>
+                                    <option value="asc">Oldest First</option>
+                                </select>
+                            </div>
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="incident-search-input" placeholder="Search LGA or description (e.g., Maiduguri)...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="incidents-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Affected LGA</th>
+                                    <th>Displaced Persons</th>
+                                    <th>Preceding Rainfall</th>
+                                    <th>Severity Level</th>
+                                    <th>Summary / Impact Description</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incidents-table-body">
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">Loading historical incident log...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Help & Documentation Modal -->
+    <div class="modal-overlay" id="help-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-info"></i> Borno State Flood Forecasting System Guide</h3>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>System Architecture & Principles</h4>
+                <p>This predictive dashboard integrates 11 years of daily meteorological data (2013-2026) from agencies like NiMet and NOAA, utilizing a Machine Learning <strong>Gradient Boosting Classifier</strong> to calculate flood risks in Borno State.</p>
+
+                <h4>Derived Features (Feature Engineering)</h4>
+                <ul>
+                    <li><strong>7-Day Cumulative Rainfall:</strong> Sum of precipitation over the previous 7 days (primary driver for river basin overflow).</li>
+                    <li><strong>14-Day Lagged Rainfall:</strong> Measures soil saturation persistence over preceding weeks.</li>
+                    <li><strong>Monthly Rainfall Anomaly:</strong> Deviation of current rainfall from historical 10-year monthly averages.</li>
+                    <li><strong>Seasonal Indicator:</strong> Distinguishes wet monsoon months (June-September) from dry harmattan months.</li>
+                </ul>
+
+                <h4>Traffic-Light Risk Categories</h4>
+                <div class="risk-guide-grid">
+                    <div class="guide-item guide-low">
+                        <strong><i class="fa-solid fa-shield-check"></i> Low Risk (&lt; 30%)</strong>
+                        <span>Routine monitoring. Normal rainfall pattern expected.</span>
+                    </div>
+                    <div class="guide-item guide-mod">
+                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Moderate Risk (30% - 60%)</strong>
+                        <span>Elevated river levels. SEMA alert team on standby.</span>
+                    </div>
+                    <div class="guide-item guide-high">
+                        <strong><i class="fa-solid fa-circle-radiation"></i> High Risk (&gt; 60%)</strong>
+                        <span>High flooding probability. Mobilize early warnings and community evacuation protocols.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-modal-gotit">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    
+        </main>
+    </div>
+
+<!-- Authentication Modal (Login / Sign Up) -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-card auth-modal-card">
+            <div class="auth-modal-glow"></div>
+            <div class="modal-header auth-header-custom">
+                <div class="auth-header-title-group">
+                    <div class="auth-header-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <h3>Borno FloodWatch Portal</h3>
+                        <p class="auth-subtitle">Secure Emergency Agency Sign In</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="btn-close-auth-modal">&times;</button>
+            </div>
+            <div class="modal-body auth-modal-body">
+                <!-- Auth Tab Switcher -->
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" id="tab-btn-login">
+                        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                    </button>
+                    <button type="button" class="auth-tab-btn" id="tab-btn-register">
+                        <i class="fa-solid fa-user-plus"></i> Register Account
+                    </button>
+                </div>
+
+                <!-- Error / Status Alert Box -->
+                <div id="auth-alert-msg" class="auth-alert" style="display:none;"></div>
+
+                <!-- Login Form -->
+                <form id="form-login" class="auth-form active">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="login-email" class="input-field" placeholder="agent@sema.borno.gov.ng" required />
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" class="input-field" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-auth-submit">
+                        <span>Sign In to Account</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div class="auth-divider"><span>OR 1-CLICK DEMO PERSONA</span></div>
+                    <div class="demo-quick-list">
+                        <button type="button" class="btn btn-outline btn-sm demo-login-btn" data-email="agent@sema.borno.gov.ng">
+                            <i class="fa-solid fa-user-shield"></i> SEMA Agent
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm demo-login-btn" data-email="analyst@nimet.gov.ng">
+                            <i class="fa-solid fa-chart-user"></i> Hydrologist
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm demo-login-btn" data-email="leader@borno.gov.ng">
+                            <i class="fa-solid fa-users"></i> Community Leader
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="form-register" class="auth-form" style="display:none;">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Full Name</label>
+                        <input type="text" id="reg-fullname" class="input-field" placeholder="e.g. Sani Abubakar" required />
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="reg-email" class="input-field" placeholder="sani@sema.borno.gov.ng" required />
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-building"></i> Organization / Department</label>
+                        <input type="text" id="reg-org" class="input-field" placeholder="SEMA Borno Command" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-user-gear"></i> Role Persona</label>
+                            <select id="reg-role" class="select-input">
+                                <option value="agent">Disaster Agent (SEMA/NEMA)</option>
+                                <option value="analyst">Hydrologist / Analyst</option>
+                                <option value="leader">Community Leader</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="reg-password" class="input-field" placeholder="Min. 6 characters" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-auth-submit">
+                        <span>Create Agency Account</span> <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/chart_builder.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
